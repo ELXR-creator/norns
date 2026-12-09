@@ -1,108 +1,116 @@
-/* --- Bar ---------------------------------------------------------------- */
+/* --- The bar ------------------------------------------------------------- */
 
 .bar {
   position: fixed;
   inset: 0 0 auto;
   z-index: var(--z-nav);
-  pointer-events: none;
+  height: var(--nav-h);
+  padding-top: env(safe-area-inset-top, 0px);
+  box-sizing: content-box;
+  background: color-mix(in srgb, var(--c-paper) 90%, transparent);
+  -webkit-backdrop-filter: saturate(1.4) blur(14px);
+  backdrop-filter: saturate(1.4) blur(14px);
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--dur-2) var(--ease-standard);
 }
 
-/* A soft shade rather than a surface: the bar never becomes chrome. */
-.bar::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 -2.5rem;
-  background: linear-gradient(to bottom, rgb(10 11 14 / 0.88), rgb(10 11 14 / 0.6) 45%, rgb(10 11 14 / 0));
-  transition: opacity var(--dur-2) var(--ease-standard);
-  pointer-events: none;
-}
-
-.bar[data-open] {
-  padding-right: var(--scrollbar-width, 0px);
-}
-
-.bar[data-open]::before {
-  opacity: 0;
+.bar[data-scrolled] {
+  border-bottom-color: var(--c-line);
 }
 
 .inner {
-  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: calc(var(--nav-h) + env(safe-area-inset-top, 0px));
-  padding-top: env(safe-area-inset-top, 0px);
+  gap: var(--s-5);
+  height: 100%;
 }
 
-.identity {
-  display: flex;
-  align-items: center;
-  gap: 0.9rem;
-  min-width: 0;
-  pointer-events: auto;
-}
-
-.wordmark {
+.brand {
   display: inline-flex;
   align-items: center;
-  min-height: 2.75rem;
-  color: var(--c-paper);
+  gap: 0.6rem;
+  min-height: 44px;
+  color: var(--c-ink);
 }
 
-/* The compact symbol: small enough to stay an identifier, never a banner. */
-.symbol {
-  height: 1.3rem;
+.mark {
   width: auto;
-  transition: opacity var(--dur-2) var(--ease-standard);
+  height: 1.25rem;
 }
 
-.wordmark:hover .symbol {
-  opacity: 0.75;
+.name {
+  font-size: 1.125rem;
+  font-weight: var(--fw-semibold);
+  letter-spacing: -0.02em;
+  line-height: 1;
 }
 
-.chapter {
-  display: inline-flex;
-  gap: 0.9rem;
-  font-size: var(--fs-small);
-  color: var(--c-text-2);
-  letter-spacing: -0.005em;
-  white-space: nowrap;
-  animation: chapter-in var(--dur-3) var(--ease-out) both;
+/* --- Wide screens: every destination in the bar ---------------------------- */
+
+.links {
+  display: none;
 }
 
-.slash {
-  color: var(--c-text-4);
-}
+@media (min-width: 960px) {
+  .links {
+    display: flex;
+    align-items: center;
+    gap: clamp(1.5rem, 0.5rem + 2vw, 2.75rem);
+  }
 
-@keyframes chapter-in {
-  from {
-    opacity: 0;
-    transform: translateY(0.35em);
+  .list {
+    display: flex;
+    gap: clamp(1.25rem, 0.25rem + 1.6vw, 2.25rem);
+  }
+
+  .link {
+    display: inline-block;
+    padding-block: 0.5rem;
+    font-size: var(--fs-small);
+    color: var(--c-ink-2);
+    transition: color var(--dur-1) var(--ease-standard);
+  }
+
+  .link:hover {
+    color: var(--c-ink);
+  }
+
+  .cta {
+    min-height: 2.5rem;
+    padding-inline: 1.125rem;
+  }
+
+  .cta[aria-current="page"] {
+    color: var(--c-ink);
+    background: transparent;
+    border-color: var(--c-line-strong);
   }
 }
 
-/* --- Toggle ------------------------------------------------------------- */
+/* --- Phones: the Menu button and its sheet ----------------------------- */
 
 .toggle {
   display: inline-flex;
   align-items: center;
-  gap: 0.65rem;
-  min-height: 2.75rem;
+  gap: 0.625rem;
+  min-height: 44px;
   margin-right: -0.5rem;
-  padding: 0 0.5rem;
+  padding-inline: 0.5rem;
   font-size: var(--fs-small);
-  letter-spacing: -0.005em;
-  color: var(--c-paper);
-  pointer-events: auto;
+  font-weight: var(--fw-medium);
 }
 
-/* The + turns to ×: a quarter of a turn, the only rotation on the site,
-   because it states exactly what changed. */
+.toggleLabel {
+  min-width: 2.6em;
+  text-align: right;
+}
+
+/* Two lines that cross when the sheet is open. */
 .glyph {
   position: relative;
-  width: 0.7rem;
-  height: 0.7rem;
-  transition: transform var(--dur-3) var(--ease-out);
+  width: 1.125rem;
+  height: 0.625rem;
 }
 
 .glyph::before,
@@ -110,181 +118,111 @@
   content: "";
   position: absolute;
   left: 0;
-  top: 50%;
-  width: 100%;
-  height: var(--hairline);
+  right: 0;
+  height: 1.5px;
   background: currentColor;
+  border-radius: 1px;
+  transition:
+    transform var(--dur-2) var(--ease-out),
+    top var(--dur-2) var(--ease-out);
+}
+
+.glyph::before {
+  top: 0;
 }
 
 .glyph::after {
-  transform: rotate(90deg);
+  top: calc(100% - 1.5px);
 }
 
-.toggle[aria-expanded="true"] .glyph {
+.glyph[data-open]::before {
+  top: calc(50% - 0.75px);
   transform: rotate(45deg);
 }
 
-/* --- Overlay ------------------------------------------------------------ */
-
-.overlay {
-  position: fixed;
-  inset: 0;
-  z-index: var(--z-overlay);
-  background: var(--c-void);
-  clip-path: inset(0 0 100% 0);
-  visibility: hidden;
-  transition:
-    clip-path var(--dur-3) var(--ease-in-out),
-    visibility 0s linear var(--dur-3);
+.glyph[data-open]::after {
+  top: calc(50% - 0.75px);
+  transform: rotate(-45deg);
 }
 
-.overlay[data-open] {
-  clip-path: inset(0 0 0 0);
-  visibility: visible;
+.sheet {
+  position: fixed;
+  inset: calc(var(--nav-h) + env(safe-area-inset-top, 0px)) 0 0;
+  z-index: var(--z-sheet);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--c-paper);
+  visibility: hidden;
+  opacity: 0;
   transition:
-    clip-path var(--dur-3) var(--ease-in-out),
+    opacity var(--dur-2) var(--ease-standard),
+    visibility 0s linear var(--dur-2);
+}
+
+.sheet[data-open] {
+  visibility: visible;
+  opacity: 1;
+  transition:
+    opacity var(--dur-2) var(--ease-standard),
     visibility 0s;
 }
 
-.overlayInner {
+.sheetInner {
   display: flex;
   flex-direction: column;
-  height: 100%;
-  padding-top: calc(var(--nav-h) + clamp(2rem, 8vh, 6rem));
+  gap: var(--s-7);
+  min-height: 100%;
+  padding-top: var(--s-4);
   padding-bottom: calc(var(--s-6) + env(safe-area-inset-bottom, 0px));
-  overflow-y: auto;
 }
 
-.overlayNav {
-  flex: 1;
-}
-
-.list {
-  border-top: var(--hairline) solid var(--c-line);
-}
-
-.item {
-  border-bottom: var(--hairline) solid var(--c-line);
+.sheetList li {
+  border-bottom: 1px solid var(--c-line);
+  transform: translateY(0.5rem);
   opacity: 0;
-  transform: translateY(0.75rem);
   transition:
-    opacity var(--dur-2) var(--ease-standard),
-    transform var(--dur-2) var(--ease-standard);
+    transform var(--dur-3) var(--ease-out),
+    opacity var(--dur-3) var(--ease-out);
+  transition-delay: calc(var(--i) * 35ms);
 }
 
-.overlay[data-open] .item {
-  opacity: 1;
+.sheet[data-open] .sheetList li {
   transform: none;
-  transition:
-    opacity var(--dur-3) var(--ease-out),
-    transform var(--dur-3) var(--ease-out);
-  transition-delay: calc(200ms + var(--i) * 50ms);
-}
-
-.entry {
-  display: grid;
-  grid-template-columns: minmax(3.5rem, 1fr) 11fr;
-  align-items: baseline;
-  column-gap: var(--col-gap);
-  padding-block: clamp(0.5rem, 1.4vh, 1.1rem);
-}
-
-.number {
-  transition: color var(--dur-2) var(--ease-standard);
-}
-
-.label {
-  font-size: clamp(2.25rem, min(1.4rem + 5.6vw, 12svh), 7rem);
-  font-weight: var(--fw-medium);
-  letter-spacing: var(--tr-display);
-  line-height: 1;
-  color: var(--c-text-1);
-  transition:
-    color var(--dur-2) var(--ease-standard),
-    transform var(--dur-3) var(--ease-out);
-}
-
-.entry:hover .label,
-.entry:focus-visible .label {
-  color: var(--c-paper);
-  transform: translateX(0.12em);
-}
-
-.entry:hover .number,
-.entry:focus-visible .number {
-  color: var(--c-paper);
-}
-
-/* Dim the others while one is chosen. */
-.list:hover .entry:not(:hover) .label {
-  color: var(--c-text-3);
-}
-
-.overlayFoot {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: var(--s-5);
-  padding-top: var(--s-7);
-  opacity: 0;
-  transition: opacity var(--dur-2) var(--ease-standard);
-}
-
-.overlay[data-open] .overlayFoot {
   opacity: 1;
-  transition: opacity var(--dur-4) var(--ease-out) 420ms;
 }
 
-.statement {
-  max-width: 22rem;
-  font-size: var(--fs-small);
-  line-height: 1.45;
-  color: var(--c-text-2);
+.sheetLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 0.875rem;
+  font-size: clamp(1.75rem, 1.3rem + 2.4vw, 2.5rem);
+  font-weight: var(--fw-medium);
+  line-height: 1.15;
+  letter-spacing: var(--tr-heading);
 }
 
-.statement span {
-  display: block;
+.sheetLink .arrow {
+  font-size: 0.6em;
+  color: var(--c-ink-3);
 }
 
-.statement span + span {
-  color: var(--c-paper);
+.sheetFoot {
+  display: grid;
+  justify-items: start;
+  row-gap: var(--s-3);
+  margin-top: auto;
 }
 
-@media (min-width: 720px) {
-  .entry {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-  }
-
-  .number {
-    grid-column: 1 / span 2;
-  }
-
-  .label {
-    grid-column: 3 / span 7;
-  }
+.sheetEmail {
+  font-size: var(--fs-lead);
+  margin-bottom: var(--s-3);
 }
 
-.note {
-  display: none;
-}
-
-@media (min-width: 1024px) {
-  .note {
-    display: block;
-    grid-column: 10 / -1;
-    justify-self: end;
-    color: var(--c-text-3);
-    transition: color var(--dur-2) var(--ease-standard);
-  }
-
-  .entry:hover .note,
-  .entry:focus-visible .note {
-    color: var(--c-text-2);
-  }
-}
-
-@media (max-width: 480px) {
-  .chapter {
+/* Wide screens have every destination in the bar. */
+@media (min-width: 960px) {
+  .toggle,
+  .sheet {
     display: none;
   }
 }

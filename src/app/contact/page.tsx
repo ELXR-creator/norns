@@ -11,28 +11,29 @@ export const metadata: Metadata = {
 };
 
 /**
- * Tell us, or find us. Two routes into the same place: the form on the
- * left, and the other paths on the right, joined by one thread — composed
- * to fit one screen on desktop. The site footer stands down here: its
- * destinations are part of the page.
+ * The form, and beside it (below it on phones) every other way in.
  */
 export default function ContactPage() {
   return (
-    <section className={styles.contact} data-chapter="Contact" data-contact aria-labelledby="contact-title">
+    <section className={styles.contact} aria-labelledby="contact-title">
       <div className={`container ${styles.layout}`}>
-        <div className={styles.tell}>
+        <div className={styles.main}>
           <header className={styles.head}>
-            <p className="meta">Tell us</p>
+            <p className="eyebrow">Contact</p>
             <h1 id="contact-title" className={styles.title}>
-              <span>Tell us what</span> <span>you&rsquo;re trying</span> <span>to solve.</span>
+              Tell us what you&rsquo;re trying to solve.
             </h1>
-            <p className={styles.note}>Describe the problem, and let&rsquo;s solve it together.</p>
+            <p className={styles.note}>
+              A few sentences is enough. The reply will come from {site.contactEmail}.
+            </p>
           </header>
 
           <ContactForm email={site.contactEmail} endpoint={site.formEndpoint || undefined} />
         </div>
 
-        <ContactPaths />
+        <aside className={styles.aside}>
+          <ContactPaths />
+        </aside>
       </div>
     </section>
   );

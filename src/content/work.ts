@@ -13,9 +13,10 @@
  *     year: 2026,
  *     visibility: "public",
  *     name: "Skema",
+ *     tagline: "A few words: what it is.",
  *     summary: "One sentence on the problem it solves.",
  *     href: "https://skema.global",
- *     cta: "Enter Skema",
+ *     cta: "Visit skema.world",
  *     universe: {
  *       ground: "#…", ink: "#…", accent: "#…",
  *       fontFamily: "…",          // optional
@@ -48,6 +49,8 @@ export type PrivateWork = WorkBase & {
 export type PublicWork = WorkBase & {
   visibility: "public";
   name: string;
+  /** A few words: what it is. Shown beside the name. */
+  tagline: string;
   summary: string;
   href?: string;
   cta?: string;
@@ -69,10 +72,11 @@ export const work: WorkEntry[] = [
     year: 2026,
     visibility: "public",
     name: "Skema",
+    tagline: "Schema governance",
     summary:
       "A schema-governance platform: AI drafts schema changes from your documents, machines validate them, at least two parties sign each one, and every decision is kept with its evidence — so your data model becomes a governed, versioned, auditable shared language.",
     href: "https://skema.world/",
-    cta: "Enter Skema",
+    cta: "Visit skema.world",
     universe: { ground: "#16070d", ink: "#f4eef0", accent: "#8a1f43" },
     logo: { src: "/work/skema/logo.png", alt: "" },
     visual: {
@@ -87,10 +91,11 @@ export const work: WorkEntry[] = [
     year: 2026,
     visibility: "public",
     name: "Forge",
+    tagline: "Goals you can prove",
     summary:
       "A personal growth system for people who keep starting over: goals you can prove. Forge plans the goal with you, starts the first piece of work at once, records how well every piece of work is proven, and puts someone beside you who can see you showed up.",
     href: "https://forgeos.net/",
-    cta: "Enter Forge",
+    cta: "Visit forgeos.net",
     universe: { ground: "#0a0910", ink: "#f2efe8", accent: "#f5a524" },
     logo: { src: "/work/forge/logo.png", alt: "" },
     visual: {
