@@ -118,3 +118,17 @@
     font-size: clamp(4.5rem, 2rem + 10vw, 7rem);
   }
 }
+
+/* Phones: the path draws in about half the time, so it is complete before
+   a quick thumb has scrolled past it. */
+@media (max-width: 719px) {
+  :global(.reveal-ready) .rule {
+    transition-duration: var(--dur-3);
+    transition-delay: calc(120ms + var(--i) * 130ms);
+  }
+
+  :global(.reveal-ready) .word,
+  :global(.reveal-ready) .open {
+    transition-delay: calc(60ms + var(--i) * 130ms);
+  }
+}

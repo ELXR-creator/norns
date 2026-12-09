@@ -269,7 +269,7 @@
   .trunk {
     left: 1.25rem;
     top: 0;
-    bottom: calc(var(--mark-h) + var(--s-5));
+    bottom: calc(var(--mark-h) + 0.375rem);
     background: linear-gradient(to bottom, transparent, var(--thread) 4rem);
   }
 
@@ -303,12 +303,20 @@
     display: none;
   }
 
+  /* The path ends on the mark: the thread runs into it, and the address
+     beside it says where you are, as the mark's label does on desktop. */
   .terminus {
-    display: block;
+    display: flex;
+    align-items: center;
+    gap: var(--s-4);
     align-self: flex-start;
+    margin: 0.375rem 0 0 calc(var(--mark-w) / -2);
+  }
+
+  .terminusMark {
+    flex: none;
     height: var(--mark-h);
     width: var(--mark-w);
-    margin: var(--s-2) 0 0 calc(var(--mark-w) / -2);
     color: var(--c-paper);
   }
 

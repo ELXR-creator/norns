@@ -128,11 +128,11 @@
   }
 }
 
-/* Phones: a thumb covers ground faster, so each word holds for less
-   scroll — the whole sequence passes in under four screens. */
+/* Phones: a thumb covers ground faster, so each word holds for about a
+   quarter of a screen — the whole sequence passes in two and a half. */
 @media (prefers-reduced-motion: no-preference) and (max-width: 719px) {
   :global(.js) .sequence {
-    --step: 40svh;
+    --step: 26svh;
   }
 
   :global(.js) .stage {

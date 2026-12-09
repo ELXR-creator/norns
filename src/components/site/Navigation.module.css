@@ -7,12 +7,18 @@
   pointer-events: none;
 }
 
-/* A soft shade rather than a surface: the bar never becomes chrome. */
+/* The ground's own colour behind the bar, so text scrolling up never runs
+   under the mark, then a short fade below it: the bar never becomes chrome. */
 .bar::before {
   content: "";
   position: absolute;
-  inset: 0 0 -2.5rem;
-  background: linear-gradient(to bottom, rgb(10 11 14 / 0.88), rgb(10 11 14 / 0.6) 45%, rgb(10 11 14 / 0));
+  inset: 0 0 -1.75rem;
+  background: linear-gradient(
+    to bottom,
+    var(--c-ground),
+    var(--c-ground) calc(100% - 1.75rem),
+    rgb(10 11 14 / 0)
+  );
   transition: opacity var(--dur-2) var(--ease-standard);
   pointer-events: none;
 }

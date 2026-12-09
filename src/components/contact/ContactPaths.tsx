@@ -138,7 +138,10 @@ export function ContactPaths() {
       {/* Where the form's thread arrives (desktop), and where the path ends
           (phones). */}
       <span className={styles.end} aria-hidden="true" />
-      <NornsMark className={styles.terminus} />
+      <p className={styles.terminus} aria-hidden="true">
+        <NornsMark className={styles.terminusMark} />
+        <span className="meta">{site.domain}</span>
+      </p>
     </nav>
   );
 }

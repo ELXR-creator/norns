@@ -160,11 +160,16 @@
 
   @media (prefers-reduced-motion: no-preference) {
     :global(.js) .scene {
-      height: 190svh;
+      height: 160svh;
     }
 
+    /* At this size the wipe left thin slices of letters on screen, so here
+       the name fades and lifts away whole; its foot keeps the soft edge. */
     :global(.js) .word {
+      --edge: 104%;
       top: calc(var(--nav-h) + 9svh);
+      opacity: calc(1 - var(--word, 0));
+      transform: translateY(calc(var(--word, 0) * -4svh));
     }
 
     /* Higher than on desktop: the credits need the lower third. */

@@ -137,8 +137,15 @@
 }
 
 @media (max-width: 719px) {
+  /* Shorter than the screen, so the statement sits higher; the drawing is
+     brighter, so the space above it reads as structure, not as a gap. */
   .hero {
+    min-height: 86svh;
     padding-bottom: calc(clamp(3rem, 9svh, 5rem) + env(safe-area-inset-bottom, 0px));
+  }
+
+  .drawing {
+    color: rgb(236 235 231 / 0.17);
   }
 
   .lead {

@@ -92,6 +92,14 @@
   }
 }
 
+/* Phones and tablets: room under the path's end, so the mark doesn't sit
+   on the screen edge. */
+@media (max-width: 1023px) {
+  .contact {
+    padding-bottom: calc(var(--s-8) + env(safe-area-inset-bottom, 0px));
+  }
+}
+
 /* Phone headline: sized for the three lines to hold their full width. */
 @media (max-width: 719px) {
   .title {
