@@ -93,6 +93,9 @@ export function ContactForm({ email, endpoint }: { email: string; endpoint?: str
     }
   };
 
+  // The thread that carries the message across to the paths (desktop).
+  const thread = <span className={styles.thread} aria-hidden="true" />;
+
   if (endpoint && status === "sent") {
     return (
       <div
@@ -103,10 +106,17 @@ export function ContactForm({ email, endpoint }: { email: string; endpoint?: str
         role="status"
         data-sent
       >
-        <p className={styles.receivedTitle}>Received.</p>
-        <p className={styles.receivedNote}>
-          {sender ? `Thank you, ${sender}. ` : ""}We&rsquo;ll read it and reply from {email}.
-        </p>
+        <div className={styles.received}>
+          <p className={styles.receivedTitle}>Received.</p>
+          <p className={styles.receivedNote}>
+            {sender ? `Thank you, ${sender}. ` : ""}We&rsquo;ll take it from here.
+          </p>
+          <p className="meta">The reply will come from {email}</p>
+        </div>
+        <div className={styles.actions}>
+          <p className={`meta ${styles.delivered}`}>Delivered</p>
+          {thread}
+        </div>
       </div>
     );
   }
@@ -134,7 +144,7 @@ export function ContactForm({ email, endpoint }: { email: string; endpoint?: str
     >
       <div className={styles.details}>
         <div className={styles.field} data-invalid={errors.name ? "" : undefined}>
-          <label className={styles.label} htmlFor={fieldId("name")}>
+          <label className="meta" htmlFor={fieldId("name")}>
             Your name
           </label>
           <input
@@ -151,8 +161,8 @@ export function ContactForm({ email, endpoint }: { email: string; endpoint?: str
         </div>
 
         <div className={styles.field} data-invalid={errors.email ? "" : undefined}>
-          <label className={styles.label} htmlFor={fieldId("email")}>
-            Email
+          <label className="meta" htmlFor={fieldId("email")}>
+            Where can we reach you?
           </label>
           <input
             className={styles.input}
@@ -169,8 +179,8 @@ export function ContactForm({ email, endpoint }: { email: string; endpoint?: str
         </div>
 
         <div className={styles.field}>
-          <label className={styles.label} htmlFor={fieldId("organization")}>
-            Organization <span className={styles.optional}>(optional)</span>
+          <label className="meta" htmlFor={fieldId("organization")}>
+            Organization <span className={styles.optional}>— optional</span>
           </label>
           <input
             className={styles.input}
@@ -183,14 +193,14 @@ export function ContactForm({ email, endpoint }: { email: string; endpoint?: str
       </div>
 
       <div className={`${styles.field} ${styles.problem}`} data-invalid={errors.problem ? "" : undefined}>
-        <label className={styles.label} htmlFor={fieldId("problem")}>
+        <label className={styles.problemLabel} htmlFor={fieldId("problem")}>
           What are you trying to solve?
         </label>
         <textarea
           className={`${styles.input} ${styles.area}`}
           id={fieldId("problem")}
           name="problem"
-          rows={6}
+          rows={5}
           required
           aria-invalid={errors.problem ? true : undefined}
           aria-describedby={describe("problem")}
@@ -204,9 +214,15 @@ export function ContactForm({ email, endpoint }: { email: string; endpoint?: str
       ) : null}
 
       <div className={styles.send}>
-        <button type="submit" className="button" disabled={status === "sending"} data-send>
-          {status === "sending" ? "Sending…" : "Send message"}
-        </button>
+        <div className={styles.actions}>
+          <button type="submit" className={`link ${styles.submit}`} disabled={status === "sending"} data-send>
+            {status === "sending" ? "Sending…" : "Send to Norns"}{" "}
+            <span className="arrow arrow--right" aria-hidden="true">
+              →
+            </span>
+          </button>
+          {thread}
+        </div>
         <p className={styles.hint} aria-live="polite">
           {errorCount ? (
             <span className={styles.error}>

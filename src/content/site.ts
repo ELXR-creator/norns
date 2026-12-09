@@ -11,6 +11,7 @@ export const site = {
   title: "Norns — Building What Comes Next",
   description:
     "Norns is an independent technology company building products, systems and research around problems worth solving.",
+  statement: ["The future isn't predicted.", "It's constructed."] as const,
   founder: "Piyush Jha",
   year: 2026,
   /** The inbox that receives enquiries. */
@@ -22,15 +23,14 @@ export const site = {
   formEndpoint: "https://formspree.io/f/xqpeeepw",
 } as const;
 
-export type NavItem = { label: string; href: string };
+export type NavItem = { label: string; href: string; note?: string };
 
-/** The site's sections, in the order of the page. Contact comes last. */
+/** The Index. Order is the order of the page. */
 export const index: NavItem[] = [
-  { label: "Work", href: "/#work" },
-  { label: "What we do", href: "/#what-we-do" },
-  { label: "Research", href: "/#research" },
-  { label: "About", href: "/#about" },
-  { label: "Contact", href: "/contact/" },
+  { label: "Work", href: "/#work", note: "Things being built" },
+  { label: "Research", href: "/#research", note: "The archive" },
+  { label: "Company", href: "/#company", note: "An independent company" },
+  { label: "Contact", href: "/contact/", note: "Bring a problem" },
 ];
 
 /**

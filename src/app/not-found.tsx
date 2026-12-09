@@ -5,18 +5,15 @@ export default function NotFound() {
     <section className="plain" aria-labelledby="nf-title">
       <div className="container plain__layout">
         <header className="plain__head">
-          <p className="eyebrow">404</p>
+          <p className="meta">404</p>
           <h1 id="nf-title" className="plain__title">
-            This page doesn&rsquo;t exist.
+            Nothing has been built here.
           </h1>
         </header>
         <div className="plain__body">
-          <p>It may have moved, or the address may be mistyped.</p>
-          <p>
-            <Link href="/" className="button button--quiet">
-              Back to the homepage
-            </Link>
-          </p>
+          <Link href="/" className="link">
+            Return to Norns <span className="arrow arrow--right" aria-hidden="true">→</span>
+          </Link>
         </div>
       </div>
     </section>

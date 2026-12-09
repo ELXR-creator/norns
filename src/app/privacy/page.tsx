@@ -12,11 +12,11 @@ export default function PrivacyPage() {
     <article className="plain" aria-labelledby="privacy-title">
       <div className="container plain__layout">
         <header className="plain__head">
-          <p className="eyebrow">Legal</p>
+          <p className="meta">Legal</p>
           <h1 id="privacy-title" className="plain__title">
             Privacy
           </h1>
-          <p className="eyebrow">Last updated September 2026</p>
+          <p className="meta">Last updated September 2026</p>
         </header>
 
         <div className="plain__body">

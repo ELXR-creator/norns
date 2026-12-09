@@ -1,167 +1,141 @@
 .slot {
   display: grid;
-  row-gap: clamp(1.5rem, 1rem + 1.5vw, 2.5rem);
+  row-gap: var(--s-4);
 }
 
-/* --- The frame: the product's own ground, edge to edge ------------------- */
+/* --- Frame --------------------------------------------------------------
+   The reserved area. Its only texture is a hatch cut at the angle of the
+   mark's diagonals — the drafting convention for space held for
+   something that is not drawn yet. */
 
 .frame {
   position: relative;
-  display: block;
-  overflow: hidden;
   aspect-ratio: 4 / 3;
-  background: var(--u-ground, var(--c-paper-sunk));
-  border-radius: var(--radius);
-  isolation: isolate;
+  overflow: hidden;
+  background-color: var(--u-ground, var(--c-raised));
+  border: var(--hairline) solid var(--c-line);
+}
+
+.slot[data-visibility="private"] .frame {
+  background-image: repeating-linear-gradient(
+    var(--mark-angle),
+    transparent 0 15px,
+    rgb(236 235 231 / 0.045) 15px 16px
+  );
+}
+
+/* Registration marks at each corner, as on a drawing. */
+.corners,
+.corners::before,
+.corners::after {
+  position: absolute;
+  inset: var(--s-4);
+  pointer-events: none;
+}
+
+.corners {
+  --tick: 0.75rem;
+  background:
+    linear-gradient(var(--c-text-3), var(--c-text-3)) top left / var(--tick) var(--hairline),
+    linear-gradient(var(--c-text-3), var(--c-text-3)) top left / var(--hairline) var(--tick),
+    linear-gradient(var(--c-text-3), var(--c-text-3)) top right / var(--tick) var(--hairline),
+    linear-gradient(var(--c-text-3), var(--c-text-3)) top right / var(--hairline) var(--tick),
+    linear-gradient(var(--c-text-3), var(--c-text-3)) bottom left / var(--tick) var(--hairline),
+    linear-gradient(var(--c-text-3), var(--c-text-3)) bottom left / var(--hairline) var(--tick),
+    linear-gradient(var(--c-text-3), var(--c-text-3)) bottom right / var(--tick) var(--hairline),
+    linear-gradient(var(--c-text-3), var(--c-text-3)) bottom right / var(--hairline) var(--tick);
+  background-repeat: no-repeat;
+}
+
+.reserved {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  padding: var(--s-2) var(--s-3);
+  background: var(--c-raised);
+  color: var(--c-text-2);
+  white-space: nowrap;
+}
+
+.visual {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* --- Caption ------------------------------------------------------------ */
+
+.caption {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  column-gap: var(--s-6);
+  align-items: baseline;
+}
+
+.status {
+  color: var(--c-paper);
+}
+
+.year {
+  color: var(--c-text-3);
+}
+
+/* Public entries: the product's own voice inside the Norns frame. */
+.slot[data-visibility="public"] .caption {
+  grid-template-columns: 1fr;
+  row-gap: var(--s-3);
+}
+
+.name {
+  font-family: var(--u-font);
+  font-size: var(--fs-h3);
+  line-height: var(--lh-heading);
+  letter-spacing: var(--tr-heading);
+  color: var(--c-paper);
+}
+
+.summary {
+  max-width: var(--measure);
+  color: var(--c-text-2);
+}
+
+.enter {
+  justify-self: start;
+  margin-top: var(--s-2);
 }
 
 @media (min-width: 720px) {
   .frame {
     aspect-ratio: 2 / 1;
   }
+
+  .corners {
+    --tick: 1rem;
+    inset: var(--s-5);
+  }
 }
 
-.visual {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 900ms var(--ease-out);
+/* --- A live page in the frame -------------------------------------------
+   Rendered at desktop width and scaled down; it fades in once loaded,
+   over the product's own ground and logo. */
+
+.live {
+  container-type: inline-size;
 }
 
-a.frame:hover .visual {
-  transform: scale(1.012);
-}
-
-.emblem {
+.cover {
   position: absolute;
   inset: 0;
-  margin: auto;
-  width: clamp(4rem, 2rem + 8vw, 8rem);
-  height: auto;
-}
-
-/* --- The text: name on the left, what it is on the right ----------------- */
-
-.body {
-  display: grid;
-  row-gap: var(--s-5);
-}
-
-.heading {
-  display: grid;
-  row-gap: var(--s-2);
-  align-content: start;
-}
-
-.name {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  font-size: var(--fs-h3);
-  line-height: var(--lh-heading);
-  letter-spacing: var(--tr-heading);
-}
-
-.logo {
-  width: 0.9em;
-  height: 0.9em;
-  object-fit: contain;
-  border-radius: 3px;
-  flex: none;
-}
-
-.tagline {
-  font-size: var(--fs-lead);
-  line-height: var(--lh-lead);
-  letter-spacing: var(--tr-lead);
-  color: var(--c-ink-2);
-}
-
-.text {
-  display: grid;
-  row-gap: var(--s-5);
-}
-
-.summary {
-  max-width: var(--measure);
-  color: var(--c-ink-2);
-}
-
-.foot {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--s-4) var(--s-5);
-}
-
-.status {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  font-size: var(--fs-label);
-  color: var(--c-ink-3);
-}
-
-.liveDot {
-  width: 0.5rem;
-  height: 0.5rem;
-  margin-right: 0.15rem;
-  border-radius: 50%;
-  background: var(--u-accent);
-}
-
-@media (min-width: 960px) {
-  .body {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: var(--col-gap);
-  }
-
-  .heading {
-    grid-column: 1 / span 3;
-  }
-
-  .text {
-    grid-column: 4 / span 7;
-    padding-top: 0.35rem;
-  }
-}
-
-/* --- A reserved place: no name, no picture, no link ---------------------- */
-
-.reserved {
   display: grid;
   place-items: center;
-  background:
-    repeating-linear-gradient(
-      -43deg,
-      transparent 0 14px,
-      color-mix(in srgb, var(--c-line) 70%, transparent) 14px 15px
-    ),
-    var(--c-paper-sunk);
-}
-
-.reservedNote {
-  padding: 0.5rem 0.875rem;
-  font-size: var(--fs-label);
-  font-weight: var(--fw-medium);
-  color: var(--c-ink-3);
-  background: var(--c-paper);
-  border-radius: var(--radius);
-}
-
-/* --- A live page in the frame (WorkEmbed) ---------------------------------- */
-
-.live .cover {
-  position: absolute;
-  inset: 0;
-  display: block;
+  cursor: pointer;
 }
 
 .placeholder {
-  position: absolute;
-  inset: 0;
-  margin: auto;
-  width: clamp(3rem, 2rem + 4vw, 6rem);
+  width: clamp(3rem, 8cqw, 6rem);
   height: auto;
 }
 
@@ -169,19 +143,58 @@ a.frame:hover .visual {
   position: absolute;
   top: 0;
   left: 0;
-  height: var(--embed-h, 100%);
+  height: var(--embed-h, 200%);
   border: 0;
-  pointer-events: none;
-  transform: scale(var(--embed-scale, 1));
+  transform: scale(var(--embed-scale, 0.5));
   transform-origin: 0 0;
+  background: var(--u-ground);
+  pointer-events: none;
   opacity: 0;
-  transition: opacity var(--dur-3) var(--ease-standard);
+  transition: opacity var(--dur-4) var(--ease-out);
 }
 
 .embed[data-loaded] {
   opacity: 1;
 }
 
-.cover {
-  display: block;
+/* A hairline of the product's accent, drawn in on hover: the frame is a
+   way in. */
+.live::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--u-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur-3) var(--ease-out);
+  pointer-events: none;
+}
+
+.live:hover::after {
+  transform: scaleX(1);
+}
+
+.name {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+}
+
+.logo {
+  width: 1em;
+  height: 1em;
+  flex: none;
+}
+
+.emblem {
+  width: clamp(4rem, 9vw, 8rem);
+  height: auto;
+  transition: transform var(--dur-3) var(--ease-out);
+}
+
+.cover:hover .emblem {
+  transform: scale(1.04);
 }

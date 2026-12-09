@@ -2,9 +2,10 @@
  * Builds a single, self-contained preview of the homepage from the static
  * export in ./out: the real HTML and CSS, fonts embedded, scripts removed.
  *
- * The result is the page as it renders without JavaScript, every section
- * fully visible. The phone menu, the contact page and the reveal animations
- * need the full site (`npm run dev`).
+ * The result is the page as it renders without JavaScript — every chapter
+ * fully visible, the scroll sequence as a still list, the mark complete.
+ * The Index menu, the contact page and the reveal animations need the full
+ * site (`npm run dev`).
  *
  * Usage: npm run build && npm run preview:build
  * Output: preview/index.html (written as a page fragment: <title>, <style>
@@ -47,21 +48,21 @@ body = body
 const note = `
 <aside id="preview-note" class="preview-note">
   <div class="container">
-    <p class="eyebrow">Preview</p>
-    <p>This is a still preview of the Norns homepage. The phone menu, the contact page and the privacy
-    page work in the full site — run it locally with <code>npm run dev</code>.</p>
+    <p class="meta">Preview</p>
+    <p>This is a still preview of the Norns homepage. The Index menu, scroll animations, contact page
+    and privacy page work in the full site — run it locally with <code>npm run dev</code>.</p>
   </div>
 </aside>`;
 body = body.replace(/<footer/, `${note}<footer`);
 
 const previewCss = `
-/* Preview only: the phone menu needs JavaScript, so it is hidden here. */
-:root { color-scheme: light; }
-button[aria-controls="menu"], #menu { display: none !important; }
-.preview-note { padding-block: var(--s-8); background: var(--c-night); color: var(--c-night-ink-2); }
+/* Preview only: the Index needs JavaScript, so it is hidden here. */
+:root { color-scheme: dark; }
+button[aria-controls="index"], #index { display: none !important; }
+.preview-note { padding-block: var(--s-8); border-top: var(--hairline) solid var(--c-line); background: var(--c-void); color: var(--c-text-2); }
 .preview-note .container { display: grid; row-gap: var(--s-3); max-width: var(--page-max); }
 .preview-note p:last-child { max-width: 60ch; }
-.preview-note code { font-family: var(--font-mono); color: var(--c-night-ink); }
+.preview-note code { font-family: var(--font-mono); color: var(--c-paper); }
 `;
 
 const page = `<title>Norns</title>

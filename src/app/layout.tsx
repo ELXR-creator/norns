@@ -50,14 +50,19 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f4f2ed",
-  colorScheme: "light",
+  themeColor: "#0a0b0e",
+  colorScheme: "dark",
   viewportFit: "cover",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${schibsted.variable} ${plexMono.variable}`} suppressHydrationWarning>
+      <head>
+        {/* Marks the document as scripted before first paint, so scroll
+            sequences can lay themselves out without a flash. */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+      </head>
       <body>
         <a className="skip-link" href="#main">
           Skip to content

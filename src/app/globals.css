@@ -1,60 +1,60 @@
 /* ==========================================================================
    Norns — foundation
-   Every value the site uses is declared here first. Components compose
+   Every value used by the site is declared here first. Components compose
    these tokens; they do not invent their own.
    ========================================================================== */
 
 :root {
   /* --- Colour -------------------------------------------------------------
-     The mark's own ink (#181B22) on warm paper. Norns itself stays
-     monochrome: colour belongs to the products, which bring their own. */
-  --c-paper: #f4f2ed;
-  --c-paper-raised: #fbfaf7;
-  --c-paper-sunk: #ebe8e1;
-  --c-ink: #181b22; /* the mark's ink */
-  --c-ink-2: #474c56; /* body copy, 7.9:1 on paper */
-  --c-ink-3: #62676f; /* labels and small print, 5:1 on paper */
-  --c-line: #dedad2;
-  --c-line-strong: #c9c4ba;
+     The parent brand is monochrome. The ground is derived from the ink of
+     the Norns mark itself (#181B22): a cool graphite near-black.
+     Colour belongs to the products, not to Norns. */
+  --c-void: #060709;
+  --c-ground: #0a0b0e;
+  --c-raised: #0f1115;
+  --c-graphite: #181b22; /* the mark's own ink */
+  --c-line: #1d2028;
+  --c-line-strong: #2b2f38;
 
-  /* The footer and the closing invitation: the same ink, as a ground. */
-  --c-night: #15171c;
-  --c-night-raised: #1e2128;
-  --c-night-line: #2d313a;
-  --c-night-ink: #eceae5;
-  --c-night-ink-2: #a5a9b1; /* 7.5:1 on night */
+  --c-paper: #ecebe7; /* primary text, soft off-white */
+  --c-text-1: #c8cacf;
+  --c-text-2: #8c919b; /* muted body — 6.4:1 on ground */
+  --c-text-3: #5f646e; /* dimmed display type only (large) */
+  --c-text-4: #3a3e47; /* receded display type, decoration */
 
-  --c-error: #a3261d;
-  --c-focus: var(--c-ink);
-  --c-selection: #d9d4c8;
+  --c-focus: var(--c-paper);
+  --c-selection: #2b2f38;
 
   /* --- Type --------------------------------------------------------------- */
   --font-sans: var(--font-schibsted), "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
 
-  --fs-hero: clamp(2.5rem, 1.35rem + 4.9vw, 5.75rem);
-  --fs-h2: clamp(1.875rem, 1.3rem + 2.4vw, 3.25rem);
-  --fs-h3: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
-  --fs-h4: clamp(1.1875rem, 1.1rem + 0.35vw, 1.375rem);
-  --fs-lead: clamp(1.125rem, 1rem + 0.55vw, 1.4375rem);
+  /* Fluid scale. Display sizes are deliberately large; body stays calm. */
+  --fs-display: clamp(3rem, 0.9rem + 6.6vw, 8.75rem);
+  --fs-h1: clamp(2.375rem, 0.95rem + 5.6vw, 7.5rem);
+  --fs-h2: clamp(2rem, 1rem + 3.6vw, 5rem);
+  --fs-h3: clamp(1.5rem, 1.05rem + 1.7vw, 2.625rem);
+  --fs-lead: clamp(1.125rem, 1rem + 0.45vw, 1.4375rem);
   --fs-body: 1.0625rem;
   --fs-small: 0.9375rem;
-  --fs-label: 0.8125rem;
+  --fs-meta: 0.71875rem;
 
-  --lh-tight: 1.02;
-  --lh-heading: 1.12;
-  --lh-lead: 1.45;
+  --lh-display: 0.94;
+  --lh-heading: 1.02;
+  --lh-lead: 1.42;
   --lh-body: 1.6;
 
-  --tr-hero: -0.038em;
-  --tr-heading: -0.028em;
+  --tr-display: -0.042em;
+  --tr-heading: -0.032em;
   --tr-lead: -0.012em;
+  --tr-meta: 0.09em;
 
   --fw-regular: 400;
   --fw-medium: 500;
-  --fw-semibold: 600;
 
-  /* --- Space -------------------------------------------------------------- */
+  /* --- Space --------------------------------------------------------------
+     4px base. Section rhythm scales with the viewport so large screens
+     breathe and small screens do not become endless. */
   --s-1: 0.25rem;
   --s-2: 0.5rem;
   --s-3: 0.75rem;
@@ -65,38 +65,50 @@
   --s-8: 4rem;
   --s-9: 6rem;
 
-  --section: clamp(4.5rem, 2.75rem + 6vw, 8.5rem);
+  --section-y: clamp(7rem, 4rem + 14vh, 15rem);
+  --section-y-quiet: clamp(10rem, 5rem + 22vh, 22rem);
 
   /* --- Layout ------------------------------------------------------------- */
-  --page-max: 1400px;
-  --gutter: clamp(1.25rem, 0.5rem + 3vw, 3rem);
+  --page-max: 1680px;
+  --gutter: clamp(1.25rem, 0.6rem + 3vw, 3.5rem);
   /* Gutters never fall inside a notch or rounded corner in landscape. */
   --gutter-left: max(var(--gutter), env(safe-area-inset-left, 0px));
   --gutter-right: max(var(--gutter), env(safe-area-inset-right, 0px));
   --col-gap: clamp(1rem, 0.5rem + 1.4vw, 2rem);
-  --measure: 36rem;
-  --nav-h: 4rem;
-  --radius: 4px;
+  --measure: 34rem; /* comfortable reading column */
+  --nav-h: 4.5rem;
+
+  /* --- Geometry derived from the mark ------------------------------------
+     The diagonals of the Norns mark run at ~43°. Used, sparingly, wherever
+     the page needs a direction of its own. */
+  --mark-angle: 43deg;
+  --hairline: 1px;
 
   /* --- Motion -------------------------------------------------------------
-     Nothing moves unless the movement says something. */
-  --dur-1: 160ms;
-  --dur-2: 280ms;
-  --dur-3: 700ms;
+     Nothing moves unless the movement communicates change. */
+  --dur-2: 320ms; /* interface */
+  --dur-3: 640ms; /* reveal */
+  --dur-4: 1100ms; /* statement */
+  --dur-5: 2600ms; /* construction */
+
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
 
   /* --- Layers ------------------------------------------------------------- */
   --z-nav: 50;
-  --z-sheet: 40;
+  --z-overlay: 40;
   --z-skip: 100;
 
-  color-scheme: light;
+  color-scheme: dark;
 }
 
-@media (min-width: 960px) {
+/* Phones: the desktop pauses were sized for wide compositions. Stacked,
+   they read as empty space, so the rhythm tightens — pauses remain. */
+@media (max-width: 719px) {
   :root {
-    --nav-h: 4.5rem;
+    --section-y: clamp(5rem, 2.5rem + 9vh, 8rem);
+    --section-y-quiet: clamp(6.5rem, 3rem + 14vh, 11rem);
   }
 }
 
@@ -113,18 +125,14 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  background: var(--c-paper);
-  scroll-padding-top: var(--nav-h);
+  background: var(--c-ground);
 }
 
 body {
   margin: 0;
   min-height: 100vh;
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  background: var(--c-paper);
-  color: var(--c-ink);
+  background: var(--c-ground);
+  color: var(--c-paper);
   font-family: var(--font-sans);
   font-size: var(--fs-body);
   line-height: var(--lh-body);
@@ -135,10 +143,6 @@ body {
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
   overflow-x: clip;
-}
-
-main {
-  flex: 1 0 auto;
 }
 
 h1,
@@ -186,21 +190,23 @@ button {
   cursor: pointer;
 }
 
-img,
 svg {
   display: block;
-  max-width: 100%;
 }
 
 ::selection {
   background: var(--c-selection);
-  color: var(--c-ink);
+  color: var(--c-paper);
 }
 
 :focus-visible {
-  outline: 2px solid var(--c-focus);
-  outline-offset: 3px;
-  border-radius: 2px;
+  outline: var(--hairline) solid var(--c-focus);
+  outline-offset: 6px;
+  border-radius: 1px;
+}
+
+:target {
+  scroll-margin-top: var(--nav-h);
 }
 
 /* ==========================================================================
@@ -214,21 +220,15 @@ svg {
   padding-inline: var(--gutter-left) var(--gutter-right);
 }
 
-/* A small heading over a block: what the block is, in plain words. */
-.eyebrow {
-  font-size: var(--fs-label);
-  line-height: 1.4;
-  font-weight: var(--fw-medium);
-  letter-spacing: 0.005em;
-  color: var(--c-ink-3);
-}
-
-/* Figures that should line up: years, counts, reading times. */
-.num {
+/* Institutional metadata: indices, statuses, labels. */
+.meta {
   font-family: var(--font-mono);
-  font-size: var(--fs-label);
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0;
+  font-size: var(--fs-meta);
+  line-height: 1.4;
+  letter-spacing: var(--tr-meta);
+  text-transform: uppercase;
+  color: var(--c-text-2);
+  font-weight: var(--fw-regular);
 }
 
 .sr-only {
@@ -249,194 +249,72 @@ svg {
   left: var(--s-3);
   z-index: var(--z-skip);
   padding: var(--s-3) var(--s-4);
-  background: var(--c-ink);
-  color: var(--c-paper);
+  background: var(--c-paper);
+  color: var(--c-ground);
   font-size: var(--fs-small);
-  border-radius: var(--radius);
   transform: translateY(-200%);
   transition: transform var(--dur-2) var(--ease-out);
 }
 
 .skip-link:focus-visible {
   transform: none;
+  outline-color: var(--c-paper);
 }
 
-/* Text link: underlined, the line firms up on hover. */
+/* Text link: a hairline that is drawn in, not blinked on. */
 .link {
-  color: inherit;
-  text-decoration-line: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.24em;
-  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
-  transition: text-decoration-color var(--dur-1) var(--ease-standard);
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4em;
+  color: var(--c-paper);
+  padding-block: 0.2em;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 100% var(--hairline);
+  transition: background-size var(--dur-2) var(--ease-out), color var(--dur-2) var(--ease-standard);
 }
 
 .link:hover {
-  text-decoration-color: currentColor;
+  background-size: 0% var(--hairline);
+  background-position: 100% 100%;
 }
 
-.arrow {
+.link .arrow {
   display: inline-block;
   transition: transform var(--dur-2) var(--ease-out);
 }
 
-a:hover .arrow--out,
-a:focus-visible .arrow--out {
+.link:hover .arrow {
   transform: translate(0.12em, -0.12em);
 }
 
-a:hover .arrow--right,
-a:focus-visible .arrow--right {
-  transform: translateX(0.18em);
-}
-
-a:hover .arrow--down,
-a:focus-visible .arrow--down {
-  transform: translateY(0.14em);
-}
-
-/* Buttons: one solid, one outlined. Touch targets are at least 48px. */
-.button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5em;
-  min-height: 3rem;
-  padding: 0 1.25rem;
-  font-size: var(--fs-small);
-  font-weight: var(--fw-medium);
-  line-height: 1;
-  white-space: nowrap;
-  color: var(--c-paper);
-  background: var(--c-ink);
-  border: 1px solid var(--c-ink);
-  border-radius: var(--radius);
-  transition:
-    background-color var(--dur-1) var(--ease-standard),
-    border-color var(--dur-1) var(--ease-standard),
-    color var(--dur-1) var(--ease-standard);
-}
-
-.button:hover {
-  background: #2c3039;
-  border-color: #2c3039;
-}
-
-.button--quiet {
-  color: var(--c-ink);
-  background: transparent;
-  border-color: var(--c-line-strong);
-}
-
-.button--quiet:hover {
-  background: transparent;
-  border-color: var(--c-ink);
-}
-
-/* On the night ground. */
-.button--light {
-  color: var(--c-night);
-  background: var(--c-night-ink);
-  border-color: var(--c-night-ink);
-}
-
-.button--light:hover {
-  background: #ffffff;
-  border-color: #ffffff;
-}
-
-.button--outline-light {
-  color: var(--c-night-ink);
-  background: transparent;
-  border-color: var(--c-night-line);
-}
-
-.button--outline-light:hover {
-  background: transparent;
-  border-color: var(--c-night-ink);
-}
-
-.button:disabled {
-  opacity: 0.6;
-  cursor: progress;
-}
-
-/* ==========================================================================
-   Sections
-   A section is a label, a heading, and what it holds. On wide screens the
-   label sits in its own column so headings line up down the page.
-   ========================================================================== */
-
-.section {
-  padding-block: var(--section);
-}
-
-.section + .section {
-  border-top: 1px solid var(--c-line);
-}
-
-.section-head {
-  display: grid;
-  row-gap: var(--s-4);
-  margin-bottom: clamp(2.5rem, 1.5rem + 3vw, 4.5rem);
-}
-
-.section-head__title {
-  font-size: var(--fs-h2);
-  line-height: var(--lh-heading);
-  letter-spacing: var(--tr-heading);
-  max-width: 22ch;
-}
-
-.section-head__note {
-  max-width: var(--measure);
-  font-size: var(--fs-lead);
-  line-height: var(--lh-lead);
-  letter-spacing: var(--tr-lead);
-  color: var(--c-ink-2);
-}
-
-@media (min-width: 960px) {
-  .grid-12 {
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: var(--col-gap);
-  }
-
-  .section-head {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: var(--col-gap);
-    row-gap: var(--s-5);
-  }
-
-  .section-head .eyebrow {
-    grid-column: 1 / span 3;
-    padding-top: 0.6em;
-  }
-
-  .section-head__title,
-  .section-head__note {
-    grid-column: 4 / span 9;
-  }
+.link:hover .arrow--right {
+  transform: translateX(0.2em);
 }
 
 /* ==========================================================================
    Reveal
    Content is visible by default. Only once the client has confirmed it can
-   reveal things (html.reveal-ready) is anything held back, so a failed
+   reveal things (html.reveal-ready) is anything held back — so a failed
    script never hides the page.
    ========================================================================== */
 
 .reveal-ready [data-reveal] {
   transition:
-    opacity var(--dur-3) var(--ease-out),
-    transform var(--dur-3) var(--ease-out);
+    opacity var(--dur-4) var(--ease-out),
+    transform var(--dur-4) var(--ease-out);
   transition-delay: var(--reveal-delay, 0ms);
 }
 
 .reveal-ready [data-reveal]:not([data-revealed]) {
   opacity: 0;
-  transform: translateY(0.75rem);
+  transform: translateY(0.5rem);
+}
+
+.reveal-ready [data-reveal="fade"]:not([data-revealed]) {
+  transform: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -463,32 +341,34 @@ a:focus-visible .arrow--down {
   }
 }
 
-/* While the menu is open the page behind holds still. */
-html[data-menu-open] {
+/* While the Index is open the page behind holds still. */
+html[data-index-open] {
   overflow: hidden;
+  padding-right: var(--scrollbar-width, 0px);
 }
 
-/* Programmatic focus targets (sections reached from the menu). */
+/* Programmatic focus targets (sections reached from the Index). */
 [tabindex="-1"]:focus {
   outline: none;
 }
 
 /* ==========================================================================
-   Plain pages: legal, 404, other long-form text
+   Plain pages — legal, 404, other long-form text
    ========================================================================== */
 
 .plain {
-  padding-block: calc(var(--nav-h) + clamp(3rem, 2rem + 5vw, 6.5rem)) var(--section);
+  padding-block: calc(var(--nav-h) + clamp(4rem, 14vh, 9rem)) var(--section-y);
+  min-height: 80vh;
 }
 
 .plain__layout {
   display: grid;
-  row-gap: var(--s-7);
+  row-gap: var(--s-8);
 }
 
 .plain__head {
   display: grid;
-  row-gap: var(--s-3);
+  row-gap: var(--s-4);
   align-content: start;
 }
 
@@ -500,37 +380,41 @@ html[data-menu-open] {
 
 .plain__body {
   max-width: var(--measure);
-  color: var(--c-ink-2);
+  color: var(--c-text-1);
 }
 
 .plain__body h2 {
   margin: var(--s-7) 0 var(--s-3);
-  font-size: var(--fs-h4);
-  line-height: var(--lh-heading);
-  letter-spacing: -0.012em;
-  color: var(--c-ink);
+  font-size: var(--fs-body);
+  letter-spacing: -0.01em;
+  color: var(--c-paper);
 }
 
 .plain__body h2:first-child {
   margin-top: 0;
 }
 
+.plain__body .link {
+  display: inline;
+  padding: 0 0 0.1em;
+}
+
 .plain__body p + p {
   margin-top: var(--s-4);
 }
 
-@media (min-width: 960px) {
+@media (min-width: 1024px) {
   .plain__layout {
     grid-template-columns: repeat(12, minmax(0, 1fr));
     column-gap: var(--col-gap);
   }
 
   .plain__head {
-    grid-column: 1 / span 4;
+    grid-column: 1 / span 5;
   }
 
   .plain__body {
-    grid-column: 5 / span 6;
-    padding-top: 0.5rem;
+    grid-column: 7 / span 5;
+    padding-top: 2.1rem;
   }
 }
